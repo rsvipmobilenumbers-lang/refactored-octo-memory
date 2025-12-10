@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta name="description" content="Buy Premium VIP & Fancy Mobile Numbers. Authorized Vi Enterprise Partner.">
+    <meta property="og:title" content="R S VIP MOBILE NUMBER SHOP">
+    <meta property="og:description" content="Exclusive Collection of Fancy Numbers. Best Prices in India.">
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Vi_logo_2020.svg/1200px-Vi_logo_2020.svg.png"> 
+    <meta property="og:url" content="http://rsfancymobilenumber.com">
+    <meta name="theme-color" content="#2979ff">
+
+    <title>R S VIP MOBILE NUMBER SHOP | Vi Enterprise</title>
+    <style>
+        /* --- THEME: ELECTRIC ROYAL BLUE --- */
+        :root {
+            --primary: #2979ff;      
+            --glow: #00e5ff;          
+            --bg-dark: #0a0f24;       
+            --card-bg: #101935;       
+            --text-main: #ffffff;
+            --text-muted: #b0c7ff;
+            --success: #00e676;
+            --danger: #ff1744;
+            --warning: #ffab00;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding-bottom: 50px; 
+            overflow-x: hidden;
+        }
+
+        /* --- INTRO ANIMATION --- */
+        #intro-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background-color: var(--bg-dark); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            flex-direction: column; transition: opacity 1s ease-out;
+        }
+        .intro-logo {
+            font-size: 3rem; font-weight: 900; text-transform: uppercase;
+            color: white; text-shadow: 0 0 30px var(--primary);
+            animation: pulseLogo 2s infinite; text-align: center;
+        }
+        .intro-sub { color: var(--glow); margin-top: 10px; font-size: 1.2rem; letter-spacing: 2px; }
+        
+        @keyframes pulseLogo {
+            0% { transform: scale(1); text-shadow: 0 0 30px var(--primary); }
+            50% { transform: scale(1.05); text-shadow: 0 0 50px var(--glow); }
+            100% { transform: scale(1); text-shadow: 0 0 30px var(--primary); }
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); border-color: var(--primary); }
+            25%, 75% { transform: translateX(-10px); border-color: var(--danger); }
+            50% { transform: translateX(10px); border-color: var(--danger); }
+        }
+        .shake-error { animation: shake 0.5s ease-in-out; box-shadow: 0 0 20px var(--danger) !important; }
+
+        /* --- TOP BAR --- */
+        .top-bar {
+            background: rgba(0,0,0,0.8); padding: 8px 5%; font-size: 0.9rem;
+            display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 20px; border-bottom: 1px solid #333;
+        }
+        .contact-item { color: var(--glow); font-weight: bold; }
+
+        /* --- NOTICE MARQUEE --- */
+        .notice-container {
+            background: linear-gradient(90deg, #d32f2f, #b71c1c);
+            color: white; padding: 8px 0; overflow: hidden; white-space: nowrap;
+            display: none; box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border-bottom: 1px solid #ff5252;
+        }
+        .notice-text {
+            display: inline-block; padding-left: 100%; animation: scrollText 20s linear infinite;
+            font-weight: bold; letter-spacing: 1px; font-size: 1.1rem;
+        }
+        @keyframes scrollText { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
+
+        /* --- NAVIGATION --- */
+        nav {
+            background: rgba(16, 25, 53, 0.95); border-bottom: 2px solid var(--primary);
+            padding: 15px 5%; display: flex; justify-content: space-between; align-items: center;
+            position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px);
+        }
+        .logo { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; color: white; text-shadow: 0 0 15px var(--primary); }
+        .nav-group { display: flex; gap: 10px; align-items: center; }
+        .nav-btn {
+            background: transparent; color: var(--text-muted); border: 1px solid var(--primary);
+            padding: 8px 15px; border-radius: 5px; cursor: pointer;
+            transition: 0.3s; font-weight: bold;
+        }
+        .nav-btn.active, .nav-btn:hover { background: var(--primary); color: white; box-shadow: 0 0 15px var(--primary); }
+        
+        .wishlist-btn { position: relative; font-size: 1.2rem; border: none; background: none; cursor: pointer; color: white; }
+        .wishlist-count {
+            position: absolute; top: -5px; right: -5px; background: var(--danger);
+            color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%;
+        }
+
+        /* --- LAYOUT --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; min-height: 80vh; }
+        .page { display: none; }
+        .page.active { display: block; animation: slideUp 0.6s ease-out; }
+
+        .hero-section { text-align: center; padding: 40px 20px; animation: slideUp 1s ease-out; }
+        .hero-title {
+            font-size: 2.5rem; background: linear-gradient(90deg, #fff, var(--glow));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px; text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        /* --- FILTERS --- */
+        .filter-container {
+            display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-bottom: 30px;
+        }
+        .search-bar, .filter-select {
+            padding: 15px; background: #050a14; border: 1px solid var(--primary);
+            color: white; border-radius: 8px; font-size: 1rem; flex: 1; min-width: 200px;
+        }
+        .filter-select { cursor: pointer; }
+        .filter-select option { background: #050a14; color: white; }
+
+        /* --- CARD GRID --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
+
+        .card {
+            background: var(--card-bg); border: 1px solid #2a3b68; border-radius: 12px;
+            padding: 20px; text-align: center; transition: 0.3s; position: relative;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--glow); box-shadow: 0 0 20px rgba(0, 229, 255, 0.2); }
+
+        /* FLASH SALE STYLES */
+        .card.flash-sale { border: 2px solid var(--danger); box-shadow: 0 0 15px var(--danger); animation: pulseBorder 2s infinite; }
+        .sale-badge {
+            position: absolute; top: -10px; left: -10px; background: linear-gradient(45deg, #ff1744, #ff9100);
+            color: white; padding: 5px 10px; font-weight: bold; border-radius: 20px; font-size: 0.8rem; box-shadow: 0 5px 10px rgba(0,0,0,0.5); z-index: 10;
+        }
+        @keyframes pulseBorder { 0% { box-shadow: 0 0 10px var(--danger); } 50% { box-shadow: 0 0 25px var(--danger); } 100% { box-shadow: 0 0 10px var(--danger); } }
+
+        /* SOLD OUT STYLES */
+        .card.sold-out { opacity: 0.6; border-color: #444; filter: grayscale(100%); pointer-events: none; }
+        .card.sold-out .btn-action, .card.sold-out .btn-whatsapp-link { display: none; }
+        .sold-badge {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-15deg);
+            font-size: 2rem; font-weight: 900; color: var(--danger); border: 5px solid var(--danger);
+            padding: 10px 20px; border-radius: 10px; z-index: 20; opacity: 1; letter-spacing: 5px;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .card-top-actions {
+            position: absolute; top: 10px; right: 10px; display: flex; gap: 5px; z-index: 15;
+        }
+        .icon-btn {
+            background: rgba(255,255,255,0.1); border: none; color: white;
+            border-radius: 50%; width: 30px; height: 30px; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; transition: 0.2s;
+        }
+        .icon-btn:hover { background: rgba(255,255,255,0.3); }
+        .heart-active { color: var(--danger) !important; animation: beat 0.3s; }
+        @keyframes beat { 0%{transform:scale(1);} 50%{transform:scale(1.3);} 100%{transform:scale(1);} }
+
+        .num-wrapper { position: relative; display: inline-block; cursor: pointer; margin-top: 15px; }
+        .num-display { font-size: 1.8rem; font-weight: bold; margin: 10px 0; letter-spacing: 1px; color: #fff; }
+        .copy-icon { font-size: 0.8rem; color: var(--glow); margin-left: 8px; vertical-align: middle; opacity: 0.7; }
+        .num-wrapper:hover .copy-icon { opacity: 1; }
+        
+        /* SUM BADGE STYLE */
+        .sum-badge {
+            display: block; width: fit-content; margin: 5px auto 0 auto;
+            font-size: 0.85rem; color: var(--warning); border: 1px solid var(--warning);
+            padding: 2px 10px; border-radius: 12px; font-weight: bold; letter-spacing: 0.5px;
+        }
+        
+        /* PRICE DISPLAY */
+        .price-display { color: var(--glow); font-size: 1.4rem; margin-bottom: 15px; font-weight: bold; margin-top: 10px;}
+
+        /* BUTTONS */
+        .btn-action {
+            width: 100%; padding: 12px; background: linear-gradient(90deg, var(--primary), #0055ff);
+            color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; transition: 0.3s;
+            margin-top: 5px; display: block; text-decoration: none; box-sizing: border-box; font-size: 0.9rem;
+        }
+        .btn-action:hover { letter-spacing: 1px; box-shadow: 0 0 10px var(--primary); }
+        
+        .btn-whatsapp-link { 
+            background: linear-gradient(90deg, #25D366, #128C7E); margin-top: 10px; 
+            text-align: center; color: white; display: block; width: 100%; 
+            padding: 12px; border-radius: 5px; text-decoration: none; font-weight: bold;
+            box-sizing: border-box; transition: 0.3s;
+        }
+        .btn-whatsapp-link:hover { box-shadow: 0 0 10px #25D366; letter-spacing: 1px; }
+
+        .btn-download { background: var(--success); margin-bottom: 15px; width: auto; padding: 10px 20px; }
+        .btn-delete { background: var(--danger); padding: 5px 10px; border-radius: 4px; color: white; border: none; cursor: pointer; font-size: 0.8rem; }
+        .btn-sale { background: var(--warning); padding: 5px 10px; border-radius: 4px; color: black; border: none; cursor: pointer; font-size: 0.8rem; margin-right: 5px; }
+        .btn-sold { background: #555; padding: 5px 10px; border-radius: 4px; color: white; border: none; cursor: pointer; font-size: 0.8rem; margin-right: 5px; }
+        .btn-add { background: var(--success); width: auto; padding: 10px 20px; }
+
+        /* --- WISHLIST SUMMARY BAR --- */
+        .wish-summary {
+            background: linear-gradient(90deg, #101935, #0a0f24);
+            border: 1px solid var(--glow); border-radius: 12px;
+            padding: 20px; margin-bottom: 30px;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
+        }
+        .wish-total { font-size: 1.5rem; color: var(--glow); font-weight: bold; }
+
+        /* --- FORMS & MODALS --- */
+        .form-panel {
+            background: var(--card-bg); border: 1px solid var(--primary); padding: 40px;
+            border-radius: 15px; max-width: 400px; margin: 20px auto;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5); transition: 0.3s;
+        }
+        input, textarea {
+            width: 100%; padding: 12px; margin: 10px 0 20px; background: #050a14;
+            border: 1px solid #333; color: white; border-radius: 5px; box-sizing: border-box;
+        }
+        input:focus { border-color: var(--glow); outline: none; }
+
+        .modal-bg {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8); backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center; z-index: 2000;
+        }
+        .modal-box {
+            background: var(--card-bg); padding: 30px; border-radius: 15px;
+            border: 1px solid var(--glow); width: 90%; max-width: 400px;
+            text-align: center; animation: slideUp 0.3s;
+        }
+
+        /* --- ADMIN SECTIONS --- */
+        .admin-section {
+            background: rgba(0,0,0,0.2); border: 1px solid #333; padding: 20px;
+            margin-bottom: 20px; border-radius: 10px;
+        }
+        .add-form { display: flex; gap: 10px; flex-wrap: wrap; }
+        .add-form input { margin: 0; flex: 1; }
+
+        /* --- TABLES --- */
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: var(--card-bg); }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
+        th { color: var(--glow); border-bottom: 2px solid var(--primary); }
+
+        /* --- NEW BOT UI --- */
+        .bot-trigger {
+            position: fixed; bottom: 30px; right: 30px; width: 60px; height: 60px;
+            border-radius: 50%; background: var(--glow); color: #000; font-size: 30px;
+            border: none; cursor: pointer; box-shadow: 0 0 20px var(--glow);
+            z-index: 1000; animation: bounce 2s infinite;
+        }
+        .bot-window {
+            display: none; position: fixed; bottom: 100px; right: 30px; width: 320px;
+            height: 450px; background: #000; border: 2px solid var(--glow); border-radius: 15px;
+            z-index: 1000; box-shadow: 0 0 50px rgba(0,229,255,0.3);
+            flex-direction: column; overflow: hidden;
+        }
+        .bot-header {
+            background: var(--primary); padding: 10px; color: white; font-weight: bold;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .bot-chat-area {
+            flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+        }
+        .bot-input-area {
+            padding: 10px; border-top: 1px solid #333; background: #111;
+            display: flex; gap: 5px;
+        }
+        
+        .chat-bubble { max-width: 80%; padding: 8px 12px; border-radius: 10px; font-size: 0.9rem; line-height: 1.4; }
+        .bot-bubble { background: #222; color: var(--glow); align-self: flex-start; border-bottom-left-radius: 0; }
+        .user-bubble { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 0; }
+        
+        .quick-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 5px; }
+        .quick-btn { 
+            background: #333; color: white; border: 1px solid var(--glow); 
+            padding: 5px 10px; border-radius: 15px; font-size: 0.75rem; cursor: pointer; 
+        }
+        .quick-btn:hover { background: var(--glow); color: black; }
+
+        @keyframes bounce { 0%, 100% {transform:translateY(0);} 50% {transform:translateY(-10px);} }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050a14; border-top: 1px solid var(--primary);
+            text-align: center; padding: 20px; color: var(--text-muted);
+            font-size: 0.9rem; margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .logo { font-size: 1.1rem; }
+            .nav-btn { padding: 5px 10px; font-size: 0.8rem; }
+            .hero-title { font-size: 1.8rem; }
+            .filter-container { flex-direction: column; }
+            .wish-summary { flex-direction: column; gap: 15px; text-align: center; }
+            .bot-window { width: 90%; right: 5%; bottom: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="intro-overlay">
+        <div class="intro-logo">R S VIP<br>MOBILE NUMBER SHOP</div>
+        <div class="intro-sub">Authorized Vi Partner</div>
+    </div>
+
+    <div class="top-bar">
+        <div>Call: <span class="contact-item">8884702055 / 9513313755</span></div>
+        <div>Email: <span class="contact-item">sales@rsvipmobilenumbers.com</span></div>
+    </div>
+
+    <div id="noticeContainer" class="notice-container">
+        <div id="noticeText" class="notice-text"></div>
+    </div>
+
+    <nav>
+        <div class="logo">R S VIP NUMBERS</div>
+        <div class="nav-group">
+            <button class="nav-btn active" onclick="switchPage('shop')" id="btn-shop">Shop</button>
+            <button class="nav-btn" onclick="switchPage('wishlist')" id="btn-wishlist">❤️ <span id="wishCount" class="wishlist-count">0</span></button>
+            <button class="nav-btn" onclick="switchPage('corp')" id="btn-corp">Corporate</button>
+            <button class="nav-btn" onclick="switchPage('login')" id="btn-login">Staff</button>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <div id="shop" class="page active">
+            <div class="hero-section">
+                <h1 class="hero-title">Premium Collection</h1>
+                <p style="color:var(--text-muted); font-size:1.2rem;">Vi Authorized Enterprise Partner</p>
+            </div>
+
+            <div class="filter-container">
+                <input type="text" id="searchBox" class="search-bar" placeholder="Search number (e.g. 555)" onkeyup="updateShop()">
+                
+                <select id="sortBox" class="filter-select" onchange="updateShop()">
+                    <option value="default">Sort By: Relevance</option>
+                    <option value="price_low">Price: Low to High</option>
+                    <option value="price_high">Price: High to Low</option>
+                    <option value="num_asc">Number: Numeric Order</option>
+                    <option value="sum_high">Sum: High to Low</option>
+                </select>
+
+                <select id="priceFilter" class="filter-select" onchange="updateShop()">
+                    <option value="all">Budget: All</option>
+                    <option value="low">Under ₹1,000</option>
+                    <option value="mid">₹1,000 - ₹10,000</option>
+                    <option value="high">₹10,000 - ₹50,000</option>
+                    <option value="elite">Above ₹50,000</option>
+                </select>
+            </div>
+
+            <div class="grid" id="gridArea"></div>
+        </div>
+
+        <div id="wishlist" class="page">
+            <div class="hero-section">
+                <h1 class="hero-title">My Wishlist ❤️</h1>
+                <p>Review your selected numbers below.</p>
+            </div>
+            
+            <div class="wish-summary" id="wishSummaryBox" style="display:none;">
+                <div>
+                    <div style="font-size:0.9rem; color:#aaa;">Total Selected</div>
+                    <div class="wish-total" id="totalItemsDisplay">0 Items</div>
+                </div>
+                <div>
+                    <div style="font-size:0.9rem; color:#aaa;">Estimated Value</div>
+                    <div class="wish-total" id="totalValueDisplay">₹0</div>
+                </div>
+                <div>
+                    <button class="btn-whatsapp-link" style="margin:0;" onclick="enquireAll()">📲 Send All to WhatsApp</button>
+                </div>
+            </div>
+
+            <div class="grid" id="wishGridArea"></div>
+        </div>
+
+        <div id="corp" class="page">
+            <div style="background:var(--card-bg); padding:40px; border-radius:15px; border-left:5px solid var(--glow);">
+                <h2 style="color:var(--glow); margin-top:0;">🏢 Vi Corporate Postpaid</h2>
+                <p>Exclusive plans for Companies & Professionals.</p>
+                <ul style="line-height: 2;">
+                    <li>Unlimited Calling & Data Rollover</li>
+                    <li>International Roaming Packs</li>
+                    <li>Dedicated Account Manager</li>
+                    <li>GST Billing Available</li>
+                </ul>
+                <a href="https://wa.link/gt58vs" target="_blank" class="btn-whatsapp-link">Chat with Agent</a>
+            </div>
+        </div>
+
+        <div id="login" class="page">
+            <div id="loginSection" class="form-panel">
+                <h2 style="text-align:center; color:var(--primary)">Secure Staff Access</h2>
+                <form onsubmit="return handleLogin()">
+                    <label>Mobile Number</label>
+                    <input type="text" id="uid" placeholder="Enter Registered Mobile" required>
+                    <label>Password</label>
+                    <input type="password" id="upass" required>
+                    <button class="btn-action" id="loginBtn">Login</button>
+                </form>
+                <p id="loginError" style="color:var(--danger); text-align:center; display:none;"></p>
+                <p style="text-align:center; margin-top:20px; color:#555; font-size:0.8rem;">(Session Expire: 2 min inactive)</p>
+            </div>
+
+            <div id="dashboardSection" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                    <h1 id="welcomeText" style="color:var(--glow)">Welcome Staff</h1>
+                    <div>
+                        <button onclick="downloadCSV()" class="btn-action btn-download">Download Enquiries</button>
+                        <button onclick="logout()" style="background:var(--danger); color:white; border:none; padding:10px; border-radius:5px; cursor:pointer;">Logout</button>
+                    </div>
+                </div>
+
+                <div class="admin-section" style="border-color: #d32f2f;">
+                    <h3 style="color:#ff5252; margin-top:0;">📢 Website Notice Manager</h3>
+                    <p>Update the scrolling text at the top (e.g., "No Online Payment accepted"). Leave empty to hide.</p>
+                    <div style="display:flex; gap:10px;">
+                        <input type="text" id="noticeInput" placeholder="Enter Notice Text Here...">
+                        <button class="btn-action" style="width:auto;" onclick="updateNotice()">Update Notice</button>
+                    </div>
+                </div>
+
+                <div class="admin-section">
+                    <h3 style="color:var(--primary); margin-top:0;">📱 Inventory & Sale Management</h3>
+                    
+                    <div class="add-form">
+                        <input type="text" id="newNumInput" placeholder="Enter Mobile Number (e.g. 999 888 777)">
+                        <input type="number" id="newPriceInput" placeholder="Price (₹)">
+                        <button class="btn-action btn-add" onclick="addNewNumber()">+ Add to Shop</button>
+                    </div>
+
+                    <h4 style="margin-top:20px;">Current Inventory</h4>
+                    <p style="color:#aaa; font-size:0.9rem;">(Sum Total calculates automatically when you add)</p>
+                    <div style="overflow-x:auto; max-height: 300px; overflow-y:scroll;">
+                        <table id="inventoryTable">
+                            <thead><tr><th>Number</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+                            <tbody id="inventoryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <h3>📞 Recent Enquiries</h3>
+                <div style="overflow-x:auto;">
+                    <table id="enquiryTable">
+                        <thead><tr><th>Name</th><th>Mobile</th><th>Number Interest</th><th>Status</th><th>Action</th></tr></thead>
+                        <tbody id="enquiryBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal-bg" id="enquiryModal">
+        <div class="modal-box">
+            <h3 style="color:var(--primary)">Enquire for <span id="modalNumber" style="color:white;"></span></h3>
+            <input type="text" id="custName" placeholder="Your Name">
+            <input type="number" id="custPhone" placeholder="Your Phone Number">
+            <button class="btn-action" onclick="submitEnquiry()">Confirm Request</button>
+            <a href="https://wa.link/gt58vs" target="_blank" class="btn-whatsapp-link">Chat on WhatsApp</a>
+            <button onclick="closeModal()" style="background:transparent; color:#777; border:none; margin-top:15px; cursor:pointer;">Close</button>
+        </div>
+    </div>
+
+    <button class="bot-trigger" onclick="toggleBot()">🤖</button>
+    <div class="bot-window" id="botBox">
+        <div class="bot-header">
+            <span>R S Assistant</span>
+            <span onclick="toggleBot()" style="cursor:pointer;">✖</span>
+        </div>
+        <div class="bot-chat-area" id="chatHistory"></div>
+        <div class="bot-input-area">
+            <input type="text" id="botInput" placeholder="Type here (e.g., 'price', 'contact')" style="margin:0; padding:8px; height:40px;">
+            <button class="btn-action" style="width:auto; margin:0;" onclick="sendBotMessage()">➤</button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 R S VIP MOBILE NUMBER SHOP. All Rights Reserved.</p>
+        <p> Developed By S.S Webpages Bangalore, Karnataka, India</p>
+    </footer>
+
+    <script>
+        // --- CONFIGURATION ---
+        // This is the SHORT LINK for simple buttons
+        const WA_LINK = "https://wa.link/gt58vs"; 
+
+        // --- 1. DEFAULT DATA ---
+        const defaultNumbers = [
+            { id: 1, num: "87 222 5 2027", price: 599, isSale: false, isSold: false },
+            { id: 2, num: "87222 55 687", price: 999, isSale: true, isSold: false },
+            { id: 3, num: "7090 252 818", price: 999, isSale: false, isSold: false },
+            { id: 4, num: "81234 99883", price: 8000, isSale: false, isSold: false },
+            { id: 5, num: "855 00 33 123", price: 5000, isSale: false, isSold: false },
+            { id: 6, num: "777 888 999 0", price: 45000, isSale: true, isSold: false },
+            { id: 7, num: "888 470 4700", price: 25000, isSale: false, isSold: true }, 
+            { id: 8, num: "9462 00 9462", price: 5500, isSale: false, isSold: false },
+            { id: 9, num: "9620 66666 3", price: 59000, isSale: false, isSold: false },
+            { id: 10, num: "8151 99999 4", price: 59000, isSale: false, isSold: false },
+            { id: 11, num: "799 6 22222 5", price: 59000, isSale: false, isSold: false },
+            { id: 12, num: "84 959 35 35 6", price: 999, isSale: false, isSold: false },
+            { id: 13, num: "84 959 35 355", price: 999, isSale: false, isSold: false },
+            { id: 14, num: "888 470 470", price: 10000, isSale: false, isSold: false },
+            { id: 15, num: "73 53 888888", price: 340000, isSale: false, isSold: false }
+        ];
+
+        let inventory = [];
+        let wishlist = [];
+        let currentSelection = "";
+        let failedLoginAttempts = 0;
+        let sessionTimer;
+
+        // --- 2. INITIALIZATION ---
+        window.addEventListener('load', function() {
+            setTimeout(() => { document.getElementById('intro-overlay').style.display = 'none'; }, 2000);
+            
+            loadInventory();
+            loadWishlist();
+            loadNotice();
+            initBot();
+            
+            if(sessionStorage.getItem('rs_staff_logged_in') === 'true') {
+                showDashboard();
+            }
+        });
+
+        function loadInventory() {
+            const storedData = localStorage.getItem('rs_inventory');
+            if (storedData) {
+                inventory = JSON.parse(storedData);
+            } else {
+                inventory = defaultNumbers;
+                localStorage.setItem('rs_inventory', JSON.stringify(inventory));
+            }
+            updateShop();
+        }
+
+        // --- 3. CUSTOM NOTICE SYSTEM ---
+        function loadNotice() {
+            const txt = localStorage.getItem('rs_notice_text');
+            const container = document.getElementById('noticeContainer');
+            const textField = document.getElementById('noticeText');
+            
+            if(txt && txt.trim() !== "") {
+                container.style.display = 'block';
+                textField.innerText = txt;
+                document.getElementById('noticeInput').value = txt; 
+            } else {
+                container.style.display = 'none';
+            }
+        }
+
+        function updateNotice() {
+            const newTxt = document.getElementById('noticeInput').value;
+            localStorage.setItem('rs_notice_text', newTxt);
+            loadNotice();
+            alert("Website Notice Updated!");
+        }
+
+        // --- HELPER: NUMEROLOGY ---
+        function getDigitSum(n) { return n.toString().split('').reduce((a, b) => a + parseInt(b), 0); }
+        function calculateNumerologyFormat(numStr) {
+            const cleanStr = numStr.toString().replace(/\D/g, '');
+            if(!cleanStr) return "0";
+            let sum1 = getDigitSum(cleanStr);
+            if(sum1 < 10) return sum1.toString();
+            let sum2 = getDigitSum(sum1);
+            if(sum2 < 10) return `${sum1}-${sum2}`;
+            let sum3 = getDigitSum(sum2);
+            return `${sum1}-${sum2}-${sum3}`;
+        }
+        function calculateRawSum(numStr) { return getDigitSum(numStr.toString().replace(/\D/g, '')); }
+
+        // --- 4. RENDER LOGIC ---
+        const grid = document.getElementById('gridArea');
+        const wishGrid = document.getElementById('wishGridArea');
+        
+        function shareNumber(num, price) {
+            if (navigator.share) {
+                navigator.share({ title: 'R S VIP Numbers', text: `Check this VIP Number: ${num} for ₹${price}`, url: window.location.href });
+            } else {
+                navigator.clipboard.writeText(num).then(() => alert("Number copied: " + num));
+            }
+        }
+
+        function render(list, targetGrid, isWishlist = false) {
+            targetGrid.innerHTML = "";
+            if(list.length === 0) {
+                targetGrid.innerHTML = "<p style='color:white; text-align:center; width:100%; grid-column: 1/-1;'>No numbers found.</p>";
+                return;
+            }
+            list.forEach(item => {
+                const isLiked = wishlist.includes(item.id);
+                const heartClass = isLiked ? 'heart-active' : '';
+                const sumString = calculateNumerologyFormat(item.num); 
+                
+                let saleClass = item.isSale ? 'flash-sale' : '';
+                let saleBadge = item.isSale ? '<div class="sale-badge">🔥 HOT DEAL</div>' : '';
+                let soldBadge = item.isSold ? '<div class="sold-badge">SOLD OUT</div>' : '';
+                if(item.isSold) { saleClass = 'sold-out'; saleBadge = ''; }
+
+                targetGrid.innerHTML += `
+                    <div class="card ${saleClass}">
+                        ${saleBadge} ${soldBadge}
+                        <div class="card-top-actions">
+                            <button class="icon-btn ${heartClass}" onclick="toggleWishlist(${item.id})">❤</button>
+                            <button class="icon-btn" onclick="shareNumber('${item.num}', ${item.price})">🔗</button>
+                        </div>
+                        <div>
+                            <div class="num-wrapper" onclick="copyNum('${item.num}')" title="Click to Copy">
+                                <div class="num-display">${item.num} <span class="copy-icon">📋</span></div>
+                                <div class="sum-badge">Sum Total = ${sumString}</div>
+                            </div>
+                            <div class="price-display">₹${item.price.toLocaleString()}</div>
+                        </div>
+                        <div>
+                            <button class="btn-action" onclick="openEnquire('${item.num}')">Enquire</button>
+                            <a href="${WA_LINK}" target="_blank" class="btn-whatsapp-link">WhatsApp</a>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // --- 5. ADMIN FEATURES ---
+        function addNewNumber() {
+            const num = document.getElementById('newNumInput').value;
+            const price = document.getElementById('newPriceInput').value;
+            if(!num || !price) { alert("Please enter both Number and Price"); return; }
+            const newItem = { id: Date.now(), num: num, price: parseInt(price), isSale: false, isSold: false };
+            inventory.unshift(newItem);
+            localStorage.setItem('rs_inventory', JSON.stringify(inventory));
+            document.getElementById('newNumInput').value = "";
+            document.getElementById('newPriceInput').value = "";
+            alert("Number Added!");
+            updateShop();
+            renderInventoryTable();
+        }
+
+        function deleteFromInventory(id) {
+            if(confirm("Remove this number?")) {
+                inventory = inventory.filter(item => item.id !== id);
+                localStorage.setItem('rs_inventory', JSON.stringify(inventory));
+                updateShop();
+                renderInventoryTable();
+            }
+        }
+
+        function toggleSale(id) {
+            const item = inventory.find(i => i.id === id);
+            if(item) { item.isSale = !item.isSale; localStorage.setItem('rs_inventory', JSON.stringify(inventory)); updateShop(); renderInventoryTable(); }
+        }
+        function toggleSold(id) {
+            const item = inventory.find(i => i.id === id);
+            if(item) { item.isSold = !item.isSold; localStorage.setItem('rs_inventory', JSON.stringify(inventory)); updateShop(); renderInventoryTable(); }
+        }
+
+        function renderInventoryTable() {
+            const tbody = document.getElementById('inventoryBody');
+            tbody.innerHTML = "";
+            inventory.forEach(item => {
+                const saleText = item.isSale ? 'Stop Sale' : '🔥 Start Sale';
+                const soldText = item.isSold ? 'Mark Available' : 'Mark Sold';
+                const sumString = calculateNumerologyFormat(item.num); 
+                let status = item.isSale ? '<span style="color:var(--warning)">On Sale</span>' : '<span style="color:#777">Active</span>';
+                if(item.isSold) status = '<span style="color:var(--danger)">SOLD</span>';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td style="color:var(--text-main); font-weight:bold;">${item.num}<br><span style="font-size:0.8rem; color:var(--warning)">Sum Total = ${sumString}</span></td>
+                        <td>₹${item.price.toLocaleString()}</td>
+                        <td>${status}</td>
+                        <td>
+                            <button class="btn-sale" onclick="toggleSale(${item.id})">${saleText}</button>
+                            <button class="btn-sold" onclick="toggleSold(${item.id})">${soldText}</button>
+                            <button class="btn-delete" onclick="deleteFromInventory(${item.id})">Delete</button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        // --- 6. CORE SHOP FUNCTIONS ---
+        function updateShop() {
+            const txt = document.getElementById('searchBox').value.toLowerCase().replace(/\s/g, '');
+            const sortType = document.getElementById('sortBox').value;
+            const priceCat = document.getElementById('priceFilter').value;
+
+            let temp = inventory.filter(n => n.num.replace(/\s/g, '').includes(txt));
+
+            if (priceCat === 'low') temp = temp.filter(n => n.price < 1000);
+            else if (priceCat === 'mid') temp = temp.filter(n => n.price >= 1000 && n.price <= 10000);
+            else if (priceCat === 'high') temp = temp.filter(n => n.price > 10000 && n.price <= 50000);
+            else if (priceCat === 'elite') temp = temp.filter(n => n.price > 50000);
+
+            if (sortType === 'price_low') temp.sort((a, b) => a.price - b.price);
+            else if (sortType === 'price_high') temp.sort((a, b) => b.price - a.price);
+            else if (sortType === 'num_asc') temp.sort((a, b) => parseInt(a.num.replace(/\s/g,'')) - parseInt(b.num.replace(/\s/g,'')));
+            else if (sortType === 'sum_high') temp.sort((a, b) => calculateRawSum(b.num) - calculateRawSum(a.num));
+
+            render(temp, grid);
+        }
+
+        // --- 7. UTILITIES & WISHLIST CHART ---
+        function loadWishlist() {
+            wishlist = JSON.parse(localStorage.getItem('rs_wishlist')) || [];
+            document.getElementById('wishCount').innerText = wishlist.length;
+        }
+
+        function toggleWishlist(id) {
+            if(wishlist.includes(id)) wishlist = wishlist.filter(itemId => itemId !== id);
+            else wishlist.push(id);
+            localStorage.setItem('rs_wishlist', JSON.stringify(wishlist));
+            document.getElementById('wishCount').innerText = wishlist.length;
+            updateShop(); 
+            renderWishlistPage();
+        }
+
+        function renderWishlistPage() {
+            const wishedNumbers = inventory.filter(n => wishlist.includes(n.id));
+            render(wishedNumbers, wishGrid, true);
+
+            // Update Wishlist Summary Chart
+            const summaryBox = document.getElementById('wishSummaryBox');
+            if(wishedNumbers.length > 0) {
+                summaryBox.style.display = 'flex';
+                document.getElementById('totalItemsDisplay').innerText = wishedNumbers.length + " Items";
+                const totalVal = wishedNumbers.reduce((sum, item) => sum + item.price, 0);
+                document.getElementById('totalValueDisplay').innerText = "₹" + totalVal.toLocaleString();
+            } else {
+                summaryBox.style.display = 'none';
+            }
+        }
+
+        function enquireAll() {
+            const wishedNumbers = inventory.filter(n => wishlist.includes(n.id));
+            if(wishedNumbers.length === 0) return;
+            const msg = "Hello RS VIP, I am interested in these numbers:\n" + wishedNumbers.map(n => n.num).join("\n");
+            
+            // IMPORTANT: USING DIRECT API HERE FOR DYNAMIC CONTENT (Short links can't do this)
+            // Also changed to 'wa.me' to avoid 'api.whatsapp.com' block issues
+            window.open("https://wa.me/918884702055?text=" + encodeURIComponent(msg));
+        }
+
+        function copyNum(text) { navigator.clipboard.writeText(text).then(() => alert("Number copied: " + text)); }
+
+        // --- 8. SMART BOT LOGIC ---
+        function toggleBot() {
+            const b = document.getElementById('botBox');
+            b.style.display = (b.style.display === 'flex') ? 'none' : 'flex';
+        }
+
+        function initBot() {
+            addBotMessage("Hi! I am R S Assistant. How can I help you today?", true);
+        }
+
+        function addBotMessage(text, showQuickActions = false) {
+            const history = document.getElementById('chatHistory');
+            const bubble = document.createElement('div');
+            bubble.className = "chat-bubble bot-bubble";
+            bubble.innerText = text;
+            history.appendChild(bubble);
+
+            if(showQuickActions) {
+                const actions = document.createElement('div');
+                actions.className = "quick-actions";
+                actions.innerHTML = `
+                    <button class="quick-btn" onclick="processBotCommand('sale')">🔥 Show Sales</button>
+                    <button class="quick-btn" onclick="processBotCommand('under 5k')">💰 Budget < 5k</button>
+                    <button class="quick-btn" onclick="processBotCommand('contact')">📞 Contact Info</button>
+                `;
+                history.appendChild(actions);
+            }
+            history.scrollTop = history.scrollHeight;
+        }
+
+        function addUserMessage(text) {
+            const history = document.getElementById('chatHistory');
+            const bubble = document.createElement('div');
+            bubble.className = "chat-bubble user-bubble";
+            bubble.innerText = text;
+            history.appendChild(bubble);
+            history.scrollTop = history.scrollHeight;
+        }
+
+        function sendBotMessage() {
+            const input = document.getElementById('botInput');
+            const text = input.value.trim();
+            if(!text) return;
+            
+            addUserMessage(text);
+            input.value = "";
+            
+            setTimeout(() => { processBotCommand(text); }, 600);
+        }
+
+        function processBotCommand(text) {
+            const lowerText = text.toLowerCase();
+
+            // 1. Handle Small Talk (Greetings & Thanks)
+            if (lowerText.includes('hello') || lowerText.includes('hi') || lowerText.includes('hey')) {
+                addBotMessage("Hello! 👋 Welcome to RS VIP Mobile Numbers. Type 'sale' to see deals.");
+                return;
+            }
+            if (lowerText.includes('thank') || lowerText.includes('ok') || lowerText.includes('good') || lowerText.includes('nice')) {
+                addBotMessage("You're welcome! 😊 Let me know if you need to find a specific number.");
+                return;
+            }
+            if (lowerText.includes('bye')) {
+                addBotMessage("Goodbye! Have a great day! 👋");
+                return;
+            }
+
+            // 2. Handle Specific Commands
+            if(lowerText.includes('sale') || lowerText.includes('offer')) {
+                const count = inventory.filter(n => n.isSale).length;
+                addBotMessage(`We have ${count} numbers on FLASH SALE right now! Check the Shop tab for the 🔥 symbol.`);
+            } else if (lowerText.includes('contact') || lowerText.includes('call') || lowerText.includes('support')) {
+                addBotMessage("You can call us at 8884702055 or 9513313755. We are available 24/7!");
+            } else if (lowerText.includes('under') || lowerText.includes('budget') || lowerText.includes('cheap')) {
+                addBotMessage("I found some budget-friendly numbers under ₹5,000. Use the filter in the Shop to see them!");
+            } 
+            
+            // 3. Handle Number Search (Only if it looks like a number search)
+            else if (!isNaN(text) && text.length >= 3) {
+                const found = inventory.filter(n => n.num.replace(/\s/g,'').includes(text));
+                if(found.length > 0) {
+                    addBotMessage(`I found ${found.length} numbers containing "${text}"! Here is one: ${found[0].num} (₹${found[0].price})`);
+                } else {
+                    addBotMessage(`I couldn't find "${text}" in stock right now, but we update daily!`);
+                }
+            } else {
+                // Default fallback
+                addBotMessage("I didn't quite catch that. You can search for a number (e.g., '999'), ask for 'sales', or say 'contact'.");
+            }
+        }
+
+        // --- 9. SECURE AUTH ---
+        function handleLogin() {
+            const u = document.getElementById('uid').value;
+            const p = document.getElementById('upass').value;
+            const panel = document.getElementById('loginSection');
+            const err = document.getElementById('loginError');
+            const btn = document.getElementById('loginBtn');
+            const correctPass = "Ss@2008.555.2008.9900"; 
+
+            err.style.display = 'none';
+            if (p !== correctPass) {
+                failedLoginAttempts++;
+                panel.classList.add('shake-error');
+                setTimeout(() => panel.classList.remove('shake-error'), 500);
+                if(failedLoginAttempts >= 3) {
+                    err.style.display = 'block'; err.innerText = "Locked for 30 seconds.";
+                    btn.disabled = true;
+                    setTimeout(() => { failedLoginAttempts = 0; btn.disabled = false; err.style.display = 'none'; }, 30000);
+                } else {
+                    err.style.display = 'block'; err.innerText = "Wrong Password.";
+                }
+                return false;
+            }
+
+            if (u === "8884702055" || u === "9513313755" || u === "RS2008") {
+                sessionStorage.setItem('rs_staff_logged_in', 'true');
+                sessionStorage.setItem('rs_staff_user', u);
+                showDashboard();
+            } else {
+                err.style.display = 'block'; err.innerText = "Unauthorized ID.";
+            }
+            return false;
+        }
+
+        function showDashboard() {
+            const user = sessionStorage.getItem('rs_staff_user');
+            document.getElementById('welcomeText').innerText = "Dashboard - Hi " + (user === "RS2008" ? "Admin" : "Staff");
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('dashboardSection').style.display = 'block';
+            loadDashboardData();
+            renderInventoryTable();
+            loadNotice();
+            resetAutoLogout();
+        }
+
+        function logout() {
+            sessionStorage.removeItem('rs_staff_logged_in');
+            sessionStorage.removeItem('rs_staff_user');
+            document.getElementById('dashboardSection').style.display = 'none';
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('uid').value = ""; document.getElementById('upass').value = "";
+            clearTimeout(sessionTimer);
+        }
+
+        function resetAutoLogout() { clearTimeout(sessionTimer); sessionTimer = setTimeout(logout, 120000); }
+        window.onload = function() {
+            document.body.onmousemove = function() { if(sessionStorage.getItem('rs_staff_logged_in')) resetAutoLogout(); };
+            document.body.onclick = function() { if(sessionStorage.getItem('rs_staff_logged_in')) resetAutoLogout(); };
+        }
+
+        function loadDashboardData() {
+            const enqBody = document.getElementById('enquiryBody');
+            const db = JSON.parse(localStorage.getItem('rs_enq_db')) || [];
+            enqBody.innerHTML = "";
+            if(db.length === 0) enqBody.innerHTML = "<tr><td colspan='5'>No enquiries yet</td></tr>";
+            [...db].reverse().forEach((row, index) => {
+                const realIndex = db.length - 1 - index;
+                enqBody.innerHTML += `<tr><td>${row.name}</td><td>${row.phone}</td><td style="color:var(--glow);">${row.num}</td><td>${row.status}</td><td><button class="btn-delete" onclick="deleteEnquiry(${realIndex})">Delete</button></td></tr>`;
+            });
+        }
+
+        function deleteEnquiry(index) {
+            if(confirm("Delete this enquiry?")) {
+                let db = JSON.parse(localStorage.getItem('rs_enq_db')) || [];
+                db.splice(index, 1);
+                localStorage.setItem('rs_enq_db', JSON.stringify(db));
+                loadDashboardData();
+            }
+        }
+        
+        function downloadCSV() {
+            const db = JSON.parse(localStorage.getItem('rs_enq_db')) || [];
+            if(db.length === 0) { alert("No data"); return; }
+            let csv = "Name,Phone,Number,Status\n" + db.map(r => `${r.name},${r.phone},${r.num},${r.status}`).join("\n");
+            const link = document.createElement("a");
+            link.href = "data:text/csv;charset=utf-8," + encodeURI(csv);
+            link.download = "rs_report.csv";
+            link.click();
+        }
+
+        function submitEnquiry() {
+            let name = document.getElementById('custName').value;
+            let phone = document.getElementById('custPhone').value;
+            if(!name || !phone) { alert("Please fill details"); return; }
+            let db = JSON.parse(localStorage.getItem('rs_enq_db')) || [];
+            db.push({ name, phone, num: currentSelection, date: new Date().toLocaleDateString(), status: "New" });
+            localStorage.setItem('rs_enq_db', JSON.stringify(db));
+            alert("Sent!"); closeModal(); loadDashboardData();
+        }
+
+        function switchPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('btn-'+id).classList.add('active');
+        }
+        function closeModal() { document.getElementById('enquiryModal').style.display = 'none'; }
+        
+        function openEnquire(num) { 
+            currentSelection = num; 
+            document.getElementById('modalNumber').innerText = num; 
+            document.getElementById('enquiryModal').style.display = 'flex'; 
+        }
+    </script>
+</body>
+</html>
